@@ -182,7 +182,7 @@ article {
   border-radius: 50%;
   background: #ff5f57;
   box-shadow: 17px 0 0 #febc2e, 34px 0 0 #28c840;
-  margin-right: 50px;
+  margin-right: 40px;
 }
 
 .codeHeader span {
@@ -340,9 +340,6 @@ article {
   background: #fafafa;
 }
 
-
-
-
 @media (max-width: 768px) {
   .codeBlock {
     margin: 1.25rem 0;
@@ -351,6 +348,7 @@ article {
 
   .codeHeader {
     padding: 0.6rem 0.85rem;
+    gap: 10px;
   }
 
   .codeHeader::before {

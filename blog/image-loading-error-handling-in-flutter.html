@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1K4VTWJBC6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-1K4VTWJBC6");
+    </script>
+
+    <title>Image Loading and Error Handling in Flutter: Why I Think It Matters | Prem Kumar Rajbhar</title>
+    <meta
+      name="description"
+      content="Learn how to handle network image loading and errors in Flutter using Image.network(), loadingBuilder, and errorBuilder, with practical Dart examples."
+    />
+    <meta
+      name="keywords"
+      content="Flutter, Dart, Flutter Image.network, Flutter loadingBuilder, Flutter errorBuilder, Image Loading in Flutter, Flutter Error Handling, Mobile App Development, Prem Kumar Rajbhar"
+    />
+    <meta name="author" content="Prem Kumar Rajbhar" />
+    <meta name="publisher" content="Prem Kumar Rajbhar" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="shortcut icon" href="../assets/favicon/prem_kumar_rajbhar_favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://premkrrajbhar.github.io/prem_kumar_rajbhar/blog/image-loading-error-handling-in-flutter.html"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Image Loading and Error Handling in Flutter: Why I Think It Matters" />
+    <meta
+      property="og:description"
+      content="A practical look at handling network image loading and failures in Flutter with loadingBuilder and errorBuilder."
+    />
+    <meta
+      property="og:url"
+      content="https://premkrrajbhar.github.io/prem_kumar_rajbhar/blog/image-loading-error-handling-in-flutter.html"
+    />
+    <meta property="og:site_name" content="Prem Kumar Rajbhar" />
+    <meta
+      property="og:image"
+      content="https://premkrrajbhar.github.io/prem_kumar_rajbhar/assets/blogsImg/image-error-handling.webp"
+      
+    />
+    <meta property="og:image:alt" content="Flutter image loading and error handling illustration" />
+    <meta property="article:author" content="Prem Kumar Rajbhar" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:section" content="Mobile App Development" />
+    <meta property="article:tag" content="Flutter" />
+    <meta property="article:tag" content="Dart" />
+    <meta property="article:tag" content="Mobile App Development" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image Loading and Error Handling in Flutter: Why I Think It Matters" />
+    <meta
+      name="twitter:description"
+      content="Understand Flutter network image loading and error handling with loadingBuilder, errorBuilder, and practical examples."
+    />
+    <meta
+      name="twitter:image"
+      content="https://premkrrajbhar.github.io/prem_kumar_rajbhar/assets/blogsImg/image-error-handling.webp"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Image Loading and Error Handling in Flutter: Why I Think It Matters",
+        "description": "A practical guide to handling network image loading and failures in Flutter using Image.network(), loadingBuilder, and errorBuilder.",
+        "image": "https://premkrrajbhar.github.io/prem_kumar_rajbhar/assets/blogsImg/image-error-handling.webp",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": {
+          "@type": "Person",
+          "name": "Prem Kumar Rajbhar",
+          "url": "https://premkrrajbhar.github.io/prem_kumar_rajbhar/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Prem Kumar Rajbhar",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://premkrrajbhar.github.io/prem_kumar_rajbhar/assets/images/prem_kumar_rajbhar_profile_picture.webp"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://premkrrajbhar.github.io/prem_kumar_rajbhar/blog/image-loading-error-handling-in-flutter.html"
+        },
+        "keywords": [
+          "Flutter",
+          "Dart",
+          "Image.network",
+          "loadingBuilder",
+          "errorBuilder",
+          "Mobile App Development"
+        ],
+        "articleSection": "Mobile App Development",
+        "inLanguage": "en"
+      }
+    </script>
+
+    <link rel="stylesheet" href="../styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/blog.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+          <a class="navbar-brand profileDetails" href="../index.html">
+            <img
+              src="../assets/images/prem_kumar_rajbhar_profile_picture.webp"
+              style="height: 40px"
+              class="img-fluid"
+              alt="Prem Kumar Rajbhar profile picture"
+            />
+            Prem Kumar Rajbhar
+          </a>
+
+          <button
+            class="btn menu-toggle d-block d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasExample"
+            aria-controls="offcanvasExample"
+            aria-label="Open navigation menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 navbarLinks">
+              <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="../skills.html">Skills</a></li>
+              <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="../blog.html" aria-current="page">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div
+        class="offcanvas offcanvas-start"
+        tabindex="-1"
+        id="offcanvasExample"
+        aria-labelledby="offcanvasExampleLabel"
+      >
+        <div class="offcanvas-body mobileOffCanvasCard text-start offCanvasBodyContainer">
+          <div class="offcanvasHeader">
+            <h2 class="offcanvas-title" id="offcanvasExampleLabel">Announcements</h2>
+            <p class="offcanTxt">Latest updates and project highlights</p>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="cardHeaderBox">
+                <div class="svgBox">✦</div>
+                <h3 class="card-title offcanvasCardTitle">Follow the Fumiki Journey</h3>
+              </div>
+              <p class="card-text offcanvasCardTxt">
+                Discover an easier way to learn Markdown with step-by-step tutorials,
+                syntax references, and hands-on examples built for developers.
+              </p>
+              <a href="https://premkrrajbhar.github.io/fumiki/" class="offCanvasCtaBtn">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="cardHeaderBox">
+                <div class="svgBox">✧</div>
+                <h3 class="card-title offcanvasCardTitle">Currently Building</h3>
+              </div>
+              <p class="card-text offcanvasCardTxt">
+                Exploring software development, frontend technologies, and mobile app
+                development while building practical solutions and improving user experiences.
+              </p>
+              <a href="https://github.com/premkrrajbhar" class="offCanvasCtaBtn">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mobileOffCanvasCtaBox">
+            <a href="https://github.com/premkrrajbhar" class="githubBtn">Visit GitHub</a>
+            <div class="mobileCta">
+              <a href="../assets/resume/prem_kumar_rajbhar.pdf" download class="resumeBtn">Download Resume</a>
+              <a href="mailto:premkumarrajbhar22@gmail.com" class="contactBtn">Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <section class="blogHeader">
+          <h1>Image Loading and Error Handling in Flutter: Why I Think It Matters</h1>
+
+          <div class="blogInfo">
+            <div class="tags">
+              <span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-tag-icon lucide-tag"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+                  />
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                Flutter
+              </span>
+              <span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-tag-icon lucide-tag"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+                  />
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                Dart
+              </span>
+              <span><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-tag-icon lucide-tag"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+                  />
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                Mobile App Development
+              </span>
+              <span><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-tag-icon lucide-tag"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+                  />
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                Programming
+              </span>
+            </div>
+          </div>
+
+          <div class="authorInfo">
+            <div class="authDiv">
+              <img
+                src="../assets/images/prem_kumar_rajbhar_picture.webp"
+                class="img-fluid"
+                loading="lazy"
+                alt="Profile picture of Prem Kumar Rajbhar"
+              />
+              <div class="authorNameDsg">
+                <a href="https://www.linkedin.com/in/premkrrajbhar/">
+                  Prem Kumar Rajbhar
+                </a>
+                <span>Software Developer</span>
+              </div>
+            </div>
+
+            <div class="date">
+              <time datetime="2026-12-09">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 2v4"></path>
+                  <path d="M16 2v4"></path>
+                  <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                  <path d="M3 10h18"></path>
+                </svg>
+                December 9, 2026
+              </time>
+            </div>
+          </div>
+        </section>
+
+        <section class="blogContent">
+          <figure>
+            <img
+              src="../assets/blogsImg/image-error-handling.webp"
+              class="img-fluid blogFirstImg"
+              loading="eager"
+              fetchpriority="high"
+              alt="Flutter image loading and error handling illustration"
+            />
+            <figcaption class="text-center">
+              Error Handling of Image in Flutter Application
+            </figcaption>
+          </figure>
+
+          <p class="quoteTxt">
+            "A good user experience is not only about what happens when everything
+            works. It is also about how an application responds when something goes wrong."
+          </p>
+
+          <p>
+            While working on mobile application development, I have started paying
+            more attention to one thing that I believe every developer should consider:
+            error handling.
+          </p>
+
+          <p>
+            When building an application, we usually focus on implementing features,
+            designing interfaces, connecting APIs, and making everything work as
+            expected. But have you ever thought about what happens when something
+            doesn't work as expected?
+          </p>
+
+          <p>
+            For example, imagine opening a mobile application and seeing a product
+            image that never loads. Maybe the internet connection is slow, the image
+            URL is incorrect, or the image has been removed from the server.
+          </p>
+
+          <p>
+            These situations might look small from a development perspective, but
+            they can affect the overall user experience.
+          </p>
+
+          <p>
+            I started thinking about this particularly when working with images
+            loaded from internet URLs. We use images in almost every type of mobile
+            application, whether they are profile pictures, product images, banners,
+            or other visual elements.
+          </p>
+
+          <p>
+            But simply displaying an image isn't always enough. We should also
+            consider what happens while the image is loading and what happens if the
+            image fails to load.
+          </p>
+
+          <p>That's where Flutter's <code>loadingBuilder</code> and <code>errorBuilder</code> come into the picture.</p>
+
+          <h2>What Happens When We Load Images From the Internet?</h2>
+
+          <p>
+            In Flutter, we can use <code>Image.network()</code> to display an image
+            directly from an internet URL.
+          </p>
+
+          <p>It's quite simple:</p>
+
+          <div class="codeBlock">
+            <div class="codeHeader"><span>image_network.dart</span></div>
+            <div class="codeScroll">
+              <pre><code>Image.network(
+  "https://example.com/image.jpg",
+)</code></pre>
+            </div>
+          </div>
+
+          <p>
+            This works perfectly when the image is available and the network request
+            succeeds. However, in a real-world application, we cannot always assume
+            that everything will work perfectly.
+          </p>
+
+          <p>Some common situations include:</p>
+          <ul>
+            <li>The image URL is incorrect or no longer available.</li>
+            <li>The server fails to respond.</li>
+            <li>The user's internet connection is slow or unstable.</li>
+            <li>The image takes some time to download.</li>
+          </ul>
+
+          <p>
+            Now, think about the user experience. If an image takes time to load,
+            should we leave that space empty? And if the image fails, should we
+            simply show a broken image?
+          </p>
+
+          <p>I don't think that's the best approach.</p>
+
+          <p>
+            Whenever I work with asynchronous operations, I try to consider different
+            states, such as loading, success, and failure. I believe image loading
+            deserves the same attention.
+          </p>
+
+          <h2>Understanding loadingBuilder and errorBuilder</h2>
+
+          <p>
+            While exploring Flutter's <code>Image.network()</code> widget, I came
+            across two useful properties that make handling these situations much easier.
+          </p>
+
+          <p>
+            <strong>1. <code>loadingBuilder</code></strong><br />
+            The <code>loadingBuilder</code> property allows us to display a widget
+            while an image is loading. For example, we can show a circular progress
+            indicator until the image is ready.
+          </p>
+
+          <p>
+            <strong>2. <code>errorBuilder</code></strong><br />
+            The <code>errorBuilder</code> property allows us to display a custom
+            widget when an image fails to load. We can use a text message, an error
+            icon, or a placeholder image instead of leaving the image area empty.
+          </p>
+
+          <p>Let's see how I would use them.</p>
+
+          <h2>Handling Image Loading With loadingBuilder</h2>
+
+          <p>
+            When an image comes from an internet URL, it may take some time to
+            appear on the screen. This depends on factors such as the user's
+            internet connection and the size of the image.
+          </p>
+
+          <p>
+            Instead of leaving users waiting without any feedback, I prefer
+            displaying a loading indicator. For this, we can use the
+            <code>loadingBuilder</code> property.
+          </p>
+
+          <p>Here is a simple implementation:</p>
+
+          <div class="codeBlock">
+            <div class="codeHeader"><span>loading_builder.dart</span></div>
+            <div class="codeScroll">
+              <pre><code>body: Center(
+  child: Image.network(
+    "https://example.com/image.jpg",
+    loadingBuilder: (context, child, loadingProgress) {
+      if (loadingProgress == null) {
+        return child;
+      } else {
+        return CircularProgressIndicator();
+        // return Text("Image is loading...");
+      }
+    },
+  ),
+),</code></pre>
+            </div>
+          </div>
+
+          <p>
+            In this example, Flutter displays a circular progress indicator while
+            the image is being downloaded.
+          </p>
+
+          <p>
+            Once the image has finished loading, <code>loadingProgress</code>
+            becomes <code>null</code>, and the actual image is displayed through
+            <code>child</code>.
+          </p>
+
+          <p>
+            We can also display a simple text message instead of the circular
+            progress indicator if that's what we prefer for our application.
+          </p>
+
+          <p>
+            I find this useful, especially when an application contains multiple
+            images and we want users to understand that the content is still loading.
+          </p>
+
+          <h2>Handling Image Errors With errorBuilder</h2>
+
+          <p>
+            Now, let's consider the other situation. What if the image cannot be
+            loaded at all?
+          </p>
+
+          <p>
+            This can happen because of an incorrect URL, an unavailable image, or
+            a failed network request.
+          </p>
+
+          <p>
+            For this situation, Flutter provides the <code>errorBuilder</code>
+            property. It allows us to display a custom widget whenever an image
+            fails to load.
+          </p>
+
+          <p>Here is an example:</p>
+
+          <div class="codeBlock">
+            <div class="codeHeader"><span>error_builder.dart</span></div>
+            <div class="codeScroll">
+              <pre><code>errorBuilder: (context, error, stackTrace) {
+  return Text(
+    "Image Failed to Load!!",
+    style: TextStyle(
+      fontSize: 20,
+      color: Colors.black,
+    ),
+  );
+},</code></pre>
+            </div>
+          </div>
+
+          <p>
+            In this example, if Flutter fails to load the image, it displays the
+            message <strong>"Image Failed to Load!!"</strong> instead of the actual image.
+          </p>
+
+          <p>
+            We can also replace this text with a custom placeholder, an error icon,
+            or another widget depending on the application's design.
+          </p>
+
+          <p>
+            Personally, I prefer providing some kind of fallback because it makes
+            the interface feel more complete, even when the original image isn't available.
+          </p>
+
+          <h2>Using Both Properties Together</h2>
+
+          <p>
+            After understanding both properties individually, I wanted to try using
+            them together inside a single <code>Image.network()</code> widget.
+          </p>
+
+          <p>
+            I think this is a better approach when working with network images
+            because we can handle both situations: when an image is still loading
+            and when it fails to load.
+          </p>
+
+          <p>Why handle only the loading state when we can also handle image failures?</p>
+
+          <p>
+            To understand this better, I created a small Flutter application with
+            a simple gallery screen. The application uses <code>Image.network()</code>
+            along with both <code>loadingBuilder</code> and <code>errorBuilder</code>.
+          </p>
+
+          <p>Here is the complete example:</p>
+
+          <div class="codeBlock">
+            <div class="codeHeader"><span>main.dart</span></div>
+            <div class="codeScroll">
+              <pre><code>import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      title: "Kyoto University",
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    ),
+  );
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.grey,
+        title: Text(
+          "Gallery",
+          style: TextStyle(color: Colors.black),
+        ),
+      ),
+      body: Center(
+        child: Image.network(
+          "https://example.com/image.jpg",
+          loadingBuilder: (context, child, loadingProgress) {
+            if (loadingProgress == null) {
+              return child;
+            } else {
+              return CircularProgressIndicator();
+              // return Text("Image is loading...");
+            }
+          },
+
+          errorBuilder: (context, error, stackTrace) {
+            return Text(
+              "Image Failed to Load!!",
+              style: TextStyle(
+                fontSize: 20,
+                color: Colors.black,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}</code></pre>
+            </div>
+          </div>
+
+          <p>With this implementation, we can handle three possible situations:</p>
+
+          <ol>
+            <li><strong>Loading:</strong> A circular progress indicator appears while the image is downloading.</li>
+            <li><strong>Success:</strong> The actual image is displayed once loading is complete.</li>
+            <li><strong>Failure:</strong> A text message appears if Flutter fails to load the image.</li>
+          </ol>
+
+          <p>
+            This way, instead of leaving users with an empty image area, we can
+            provide appropriate feedback for each situation.
+          </p>
+
+          <p>
+            I think this is a simple but useful approach when working with images
+            from remote URLs.
+          </p>
+
+          <h2>What I Learned From This</h2>
+
+          <p>
+            One thing I have started understanding while learning mobile application
+            development is that building an application isn't only about implementing
+            its main features.
+          </p>
+
+          <p>We also need to think about situations that may not go as planned.</p>
+
+          <p>
+            For example, when working with APIs, we generally consider loading
+            indicators, successful responses, and error messages. Similarly, when
+            working with network images, we should consider loading and failure states.
+          </p>
+
+          <p>
+            Flutter provides useful properties like <code>loadingBuilder</code>
+            and <code>errorBuilder</code> to handle these situations without adding
+            unnecessary complexity.
+          </p>
+
+          <p>
+            I wouldn't say that every image needs a complicated implementation,
+            but providing basic feedback when an image is loading or unavailable
+            is a good development practice.
+          </p>
+
+          <h2>Final Thoughts</h2>
+
+          <p>
+            When I started exploring image handling in Flutter, I initially focused
+            on how to display images using <code>Image.network()</code>. But looking
+            a little further helped me understand that displaying an image is only
+            one part of the process.
+          </p>
+
+          <p>
+            We should also consider what users see while the image is loading and
+            what happens when it cannot be displayed.
+          </p>
+
+          <p>
+            For me, <code>loadingBuilder</code> and <code>errorBuilder</code> are
+            two small but useful properties that help make Flutter applications
+            more reliable and user-friendly.
+          </p>
+
+          <p>
+            If you're also working with Flutter, I would recommend trying both
+            properties in your next project. Sometimes, small improvements in how
+            we handle unexpected situations can make a noticeable difference in
+            the overall user experience.
+          </p>
+
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-3 footerIntro">
+            <h2>Prem Kumar Rajbhar</h2>
+            <p>
+              Software developer building modern
+              <br class="d-block d-md-none" />
+              web and mobile experiences
+            </p>
+            <ul class="footerSocialIcons">
+              <li>
+                <a href="https://github.com/premkrrajbhar" aria-label="Prem Kumar Rajbhar on GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/premkrrajbhar/" aria-label="Prem Kumar Rajbhar on LinkedIn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:premkumarrajbhar22@gmail.com" aria-label="Email Prem Kumar Rajbhar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <h4>Explore</h4>
+            <ul class="footerLinks">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../skills.html">Skills</a></li>
+              <li><a href="../projects.html">Projects</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <h4>Discover More</h4>
+            <ul class="footerLinks">
+              <li><a href="../index.html#workExperience">Experience</a></li>
+              <li><a href="../index.html#academicBackground">Education</a></li>
+              <li><a href="../index.html#certifications">Certifications</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <h4>Let's Connect</h4>
+            <ul class="footerLinks">
+              <li><a href="../assets/resume/prem_kumar_rajbhar.pdf" download>Download Resume</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="footerBottom">
+          <div class="leftTxt">
+            <ul>
+              <li><p>&copy; 2026 Prem Kumar Rajbhar. All rights reserved</p></li>
+              <li>
+                <a href="mailto:premkumarrajbhar22@gmail.com">
+                  premkumarrajbhar22@gmail.com
+                </a>
+              </li>
+              <li><a href="tel:+919310472323">+91 9310472323</a></li>
+            </ul>
+          </div>
+          <div class="rightTxt d-none d-md-block">
+            <ul><li>Code &bull; Build &bull; Innovate</li></ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../scripts/bootstrap.bundle.min.js"></script>
+    <script src="../scripts/aos.js"></script>
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>
